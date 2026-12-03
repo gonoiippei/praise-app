@@ -213,9 +213,6 @@ body {
 /* 2026年アプリ大賞 ロゼット */
 .award-badge {
   position: absolute;
-  top: 64px;
-  right: 16px;
-  width: 72px;
   aspect-ratio: 140 / 190;
   transform: rotate(6deg);
   transform-origin: 50% 20%;
@@ -223,11 +220,32 @@ body {
   z-index: 20;
   animation: award-in 0.7s 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
+/* スマホ・タブレット：右上（BGMボタンの下） */
+.award-badge--corner {
+  top: 64px;
+  right: 16px;
+  width: 72px;
+}
+/* PC：タイトルの右隣 */
+.award-badge--title {
+  display: none;
+  top: -24px;
+  left: calc(100% + 12px);
+  width: clamp(120px, 8vw, 156px);
+}
 @media (min-width: 640px) {
-  .award-badge {
+  .award-badge--corner {
     top: 72px;
     right: 32px;
-    width: 104px;
+    width: 96px;
+  }
+}
+@media (min-width: 1024px) {
+  .award-badge--corner {
+    display: none;
+  }
+  .award-badge--title {
+    display: block;
   }
 }
 .award-badge:hover {

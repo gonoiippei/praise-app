@@ -117,8 +117,8 @@ export default function HomePage() {
         <BgmController enabled={bgmEnabled} onToggle={() => setBgmEnabled((v) => !v)} />
       </div>
 
-      {/* 2026年アプリ大賞 受賞ロゼット（BGMボタンの下） */}
-      <AwardBadge />
+      {/* 2026年アプリ大賞 受賞ロゼット（スマホ・タブレット：BGMボタンの下） */}
+      <AwardBadge className="award-badge--corner" />
 
       {/* メインコンテンツ */}
       <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 text-center">
@@ -127,17 +127,21 @@ export default function HomePage() {
         <div style={{ fontSize: 56, marginBottom: 16 }}>👏</div>
 
         {/* タイトル */}
-        <h1 className="font-black mb-4" style={{ lineHeight: 1.2 }}>
-          <div style={{ fontSize: 'clamp(2rem, 7vw, 3.5rem)', color: 'var(--text-main)' }}>
-            匿名で、
-          </div>
-          <div
-            className="gradient-text"
-            style={{ fontSize: 'clamp(2.5rem, 9vw, 4.5rem)' }}
-          >
-            ほめよう！
-          </div>
-        </h1>
+        <div className="relative">
+          {/* 2026年アプリ大賞 受賞ロゼット（PC：タイトルの右隣） */}
+          <AwardBadge className="award-badge--title" />
+          <h1 className="font-black mb-4" style={{ lineHeight: 1.2 }}>
+            <div style={{ fontSize: 'clamp(2rem, 7vw, 3.5rem)', color: 'var(--text-main)' }}>
+              匿名で、
+            </div>
+            <div
+              className="gradient-text"
+              style={{ fontSize: 'clamp(2.5rem, 9vw, 4.5rem)' }}
+            >
+              ほめよう！
+            </div>
+          </h1>
+        </div>
 
         {/* キャッチコピー */}
         <p
