@@ -5,6 +5,7 @@ import Link from 'next/link'
 import GlowOrbs from '@/components/GlowOrbs'
 import FloatingEmojis from '@/components/FloatingEmojis'
 import BgmController from '@/components/BgmController'
+import AwardBadge from '@/components/AwardBadge'
 
 interface Petal {
   id: number
@@ -115,6 +116,9 @@ export default function HomePage() {
       <div className="relative z-10 flex justify-end px-6 py-4">
         <BgmController enabled={bgmEnabled} onToggle={() => setBgmEnabled((v) => !v)} />
       </div>
+
+      {/* 2026年アプリ大賞 受賞ロゼット（BGMボタンの下） */}
+      <AwardBadge />
 
       {/* メインコンテンツ */}
       <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 text-center">
