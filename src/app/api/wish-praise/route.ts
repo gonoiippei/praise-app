@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getSupabaseClient } from '@/lib/supabase'
+import { slackMention } from '@/lib/slack'
 
 export const dynamic = 'force-dynamic'
 
@@ -24,7 +25,7 @@ export async function POST(request: NextRequest) {
 
   const slackWebhookUrl = process.env.SLACK_WEBHOOK_URL
   if (slackWebhookUrl) {
-    const mention = member.slack_user_id ? `<@${member.slack_user_id}>` : member.name
+    const mention = slackMention(member.slack_user_id, member.name)
     const appUrl = 'https://praise-app-omega.vercel.app'
     try {
       await fetch(slackWebhookUrl, {

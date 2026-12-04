@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getSupabaseClient } from '@/lib/supabase'
+import { slackMention } from '@/lib/slack'
 
 export const dynamic = 'force-dynamic'
 
@@ -131,7 +132,7 @@ export async function POST(request: NextRequest) {
   if (slackWebhookUrl && data && data.length > 0) {
     const memberTexts = data.map((d) => {
       const member = d.members as { name: string; slack_user_id?: string | null } | null
-      return member?.slack_user_id ? `<@${member.slack_user_id}>` : (member?.name || '')
+      return slackMention(member?.slack_user_id, member?.name || '')
     }).filter(Boolean)
     const memberTextsStr = memberTexts.join('・')
     const appUrl = 'https://praise-app-omega.vercel.app'
