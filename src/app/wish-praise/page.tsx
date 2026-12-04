@@ -9,7 +9,7 @@ import { Member } from '@/types'
 const TEAM_GROUPS = [
   {
     label: '経営チーム',
-    names: ['枌谷力', '今西毅寿'],
+    names: ['枌谷力', '今西毅寿', '野上恵里'],
   },
   {
     label: 'レベニューチーム',

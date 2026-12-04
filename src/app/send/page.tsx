@@ -116,7 +116,7 @@ const MAX_MEMBERS = 10
 const TEAM_GROUPS = [
   {
     label: '経営チーム',
-    names: ['枌谷力', '今西毅寿', '経営チーム'],
+    names: ['枌谷力', '今西毅寿', '野上恵里', '経営チーム'],
   },
   {
     label: 'レベニューチーム',
