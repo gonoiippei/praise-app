@@ -198,7 +198,7 @@ export default function MembersPage() {
                     <div className="flex gap-2 mt-2 ml-12">
                       <input
                         type="text"
-                        placeholder="U0123456789"
+                        placeholder="U…（個人）／S…（グループ）"
                         value={slackIdInput}
                         onChange={(e) => setSlackIdInput(e.target.value)}
                         onKeyDown={(e) => e.key === 'Enter' && handleSlackIdSave(member.id)}
